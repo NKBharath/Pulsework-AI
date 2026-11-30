@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Login() {
   //const[email, setEmail] = useState("")
@@ -7,7 +8,7 @@ function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const [logindata, setLogindata] = useState({
-    username: "",
+    email: "",
     password: "",
   });
 
@@ -19,21 +20,16 @@ function Login() {
     });
   }
 
-  const handlesubmit = (event) => {
+  const handlesubmit = async (event) => {
     event.preventDefault();
-    const registerdata = location.state;
-    console.log("register data", registerdata);
-    console.log("login data", logindata);
-    if (
-      logindata.username === registerdata.name &&
-      logindata.password === registerdata.password
-    ) {
-      console.log("if success");
-      navigate("/dashboard", {
-        state: logindata,
-      });
-    } else {
-      console.log("invalid crede");
+    try{
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
     }
   };
   return (
@@ -53,11 +49,11 @@ function Login() {
           <label htmlFor="password" className="font-bold text-xl">Password</label>
 
           <input
-            type="text"
+            type="email"
             required
             id="username"
-            placeholder="Enter your username"
-            name="username"
+            placeholder="Enter your email"
+            name="email"
             onChange={handlechange}
             className="p-2 border border-gray-400 w-80 rounded-2xl mb-5"
           />

@@ -17,7 +17,7 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
-    "pulsework-ai.vercel.app"
+    "https://pulsework-ai.vercel.app"
 
 ]
 

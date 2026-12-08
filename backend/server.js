@@ -39,7 +39,7 @@ app.use(express.json())
 
 
 app.use(limiter)
-app.use("/api/auth",limiter, authRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/users",limiter, userRoutes);
 app.use(errormiddleware)
 app.listen(5001,()=>{

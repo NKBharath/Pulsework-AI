@@ -7,8 +7,11 @@ const limiter = reatelimit({
         success: false,
         message: "To many requests try after sometime"
     },
-    //standardHeaders: "draft-8",
-    legacyHeaders: true
+    standardHeaders: "draft-8",
+    legacyHeaders: true,
+    validate: {
+        forwardedHeader: false
+    }
 })
 
 module.exports = limiter;

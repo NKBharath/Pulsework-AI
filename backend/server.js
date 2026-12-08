@@ -13,7 +13,7 @@ const userRoutes = require("./routes/userRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware");
 const app = express()
-
+app.set("trust proxy", 1);
 
 const allowedorigins = [
     "http://localhost:5173",
